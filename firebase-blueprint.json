@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A customizable hotel room type at Hotel BN Heritage, Rajgir.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Standard", "Deluxe", "Family", "Suite"] },
+        "pricePerNight": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "maxGuests": { "type": "number" },
+        "bedType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "areaSqFt": { "type": "number" },
+        "totalRooms": { "type": "number" },
+        "amenities": { "type": "array" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "descriptionHi": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "pricePerNight",
+        "maxGuests",
+        "bedType",
+        "areaSqFt",
+        "totalRooms",
+        "amenities",
+        "description",
+        "imageUrl",
+        "available",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventPackage": {
+      "title": "EventPackage",
+      "description": "Event venue package for marriage parties, birthdays, anniversaries, and conferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "eventType": { "type": "string", "enum": ["Marriage Party", "Birthday Party", "Anniversary", "Conference"] },
+        "startingPrice": { "type": "number" },
+        "capacity": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "highlights": { "type": "array" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "descriptionHi": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "available": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "eventType",
+        "startingPrice",
+        "capacity",
+        "duration",
+        "highlights",
+        "description",
+        "available",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private guest room or event booking record including contact PII and UPI payment reference.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookingType": { "type": "string", "enum": ["room", "event"] },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "guestName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "guestPhone": { "type": "string", "minLength": 10, "maxLength": 16, "pattern": "^[0-9+\\-\\s]{10,16}$" },
+        "guestEmail": { "type": "string", "maxLength": 120 },
+        "checkIn": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "checkOut": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "nights": { "type": "number" },
+        "roomsCount": { "type": "number" },
+        "guestsCount": { "type": "number" },
+        "specialRequests": { "type": "string", "maxLength": 500 },
+        "totalAmount": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["upi_qr", "pay_at_hotel"] },
+        "utrNumber": { "type": "string", "maxLength": 40 },
+        "status": {
+          "type": "string",
+          "enum": ["pending_verification", "confirmed", "checked_in", "completed", "cancelled"]
+        },
+        "ownerRead": { "type": "boolean" },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingId",
+        "userId",
+        "bookingType",
+        "itemId",
+        "itemName",
+        "guestName",
+        "guestPhone",
+        "guestEmail",
+        "checkIn",
+        "checkOut",
+        "nights",
+        "roomsCount",
+        "guestsCount",
+        "specialRequests",
+        "totalAmount",
+        "advancePaid",
+        "paymentMethod",
+        "utrNumber",
+        "status",
+        "ownerRead",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BookingStatus": {
+      "title": "BookingStatus",
+      "description": "Public non-PII status mirror so guests can check live confirmation using their Booking ID.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingType": { "type": "string", "enum": ["room", "event"] },
+        "itemName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "checkIn": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "checkOut": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "status": {
+          "type": "string",
+          "enum": ["pending_verification", "confirmed", "checked_in", "completed", "cancelled"]
+        },
+        "paymentMethod": { "type": "string", "enum": ["upi_qr", "pay_at_hotel"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingId",
+        "bookingType",
+        "itemName",
+        "checkIn",
+        "checkOut",
+        "status",
+        "paymentMethod",
+        "updatedAt"
+      ]
+    },
+    "HotelSettings": {
+      "title": "HotelSettings",
+      "description": "Editable hotel configuration for Hotel BN Heritage, Rajgir.",
+      "type": "object",
+      "properties": {
+        "hotelName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "whatsapp": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 250 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "payeeName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "checkInTime": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "checkOutTime": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "advancePercent": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hotelName",
+        "phone",
+        "whatsapp",
+        "email",
+        "address",
+        "upiId",
+        "payeeName",
+        "checkInTime",
+        "checkOutTime",
+        "advancePercent",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized hotel admin UID document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Hotel room types and owner-customizable prices."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/EventPackage" },
+      "description": "Event venues and celebration packages."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private guest room and event booking requests with payment reference."
+    },
+    "/booking_status/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingStatus" },
+      "description": "Non-PII booking confirmation status lookup by exact Booking ID."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/HotelSettings" },
+      "description": "Hotel contact and UPI payment configuration document (/settings/hotel)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin member documents."
+    }
+  }
+}

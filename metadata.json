@@ -1,0 +1,6 @@
+{
+  "name": "Hotel BN Heritage",
+  "description": "Heritage hotel in Rajgir near Main Market and Ropeway offering luxury room stays, marriage parties, birthdays, anniversaries, conferences, UPI QR booking, and a real-time owner admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
